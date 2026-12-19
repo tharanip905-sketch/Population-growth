@@ -1,8 +1,13 @@
-﻿"""BIOGROWTH LAB – Bacterial Population Growth Modelling & Prediction Platform."""
+"""BIOGROWTH LAB – Bacterial Population Growth Modelling & Prediction Platform."""
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 import streamlit as st
 
@@ -24,7 +29,6 @@ from utils.data_loader import load_sample_data
 from utils.model_evaluation import compare_models
 from utils.ui_theme import inject_custom_css
 
-BASE_DIR = Path(__file__).resolve().parent
 LOGO_PATH = BASE_DIR / "assets" / "logo.png"
 
 st.set_page_config(
